@@ -1,6 +1,3 @@
-# ingamells-travellers
-British and Irish Travellers in Italy, 1782–1785 – Interactive Heatmap
-
 # British and Irish Travellers in Eighteenth-Century Italy
 
 An exploratory digital history project based on John Ingamells' *A Dictionary of British and Irish Travellers in Italy, 1701–1800* (Yale University Press, 1997).
