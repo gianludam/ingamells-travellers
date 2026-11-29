@@ -1,8 +1,10 @@
 import runpy,html,collections
 from pathlib import Path
-q=runpy.run_path(str(Path(__file__).with_name('02_quality_check.py')));read,O=q['read'],q['O']; esc=html.escape
+q=runpy.run_path(str(Path(__file__).with_name('02_quality_check.py')))
+read,O,D,B=[q[k] for k in ('read','O','D','B')]
+esc=html.escape
 cols=[f'{y}-{m:02}' for y in range(1782,1786) for m in range(1,13)]+[f'{y}-?' for y in range(1782,1786)]+['Unresolved']
-rows=read(O/'presence.csv'); cells=collections.defaultdict(dict); strict={'explicit_month','explicit_interval'}
+rows=read(D/'presence.csv'); cells=collections.defaultdict(dict); strict={'explicit_month','explicit_interval'}
 for r in rows:
  if int(r['period_start'])>1785 or int(r['period_end'])<1782:continue
  if r['start_month']: slots=[c for c in cols[:48] if r['start_month']<=c<=r['end_month']]
@@ -26,4 +28,4 @@ for i,p in enumerate(places):
    panel+='<p>'+esc(r['itinerary_original'])+'</p></details>'
   panels.append(panel+'</section>')
  head+='</tr>'
-(O/'heatmap_revised.html').write_text(head+'</tbody></table></div><aside><p>Select a cell to inspect evidence.</p>'+''.join(panels)+'</aside></main></html>',encoding='utf-8');print('Locations',len(places),'Nonempty cells',len(panels))
+(B/'docs'/'heatmap_1782_1785.html').write_text(head+'</tbody></table></div><aside><p>Select a cell to inspect evidence.</p>'+''.join(panels)+'</aside></main></html>',encoding='utf-8');print('Locations',len(places),'Nonempty cells',len(panels))

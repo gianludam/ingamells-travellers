@@ -1,7 +1,15 @@
 import csv,re
 from pathlib import Path
-B=Path(__file__).resolve().parent; O=B/'outputs'; O.mkdir(exist_ok=True)
-S=next(p for p in [B/'travellers_full_v6.csv',O/'travellers_full_v6.csv'] if p.exists())
+
+B = Path(__file__).resolve().parent.parent
+O = B / "outputs"
+D = B / "data" / "processed"
+
+O.mkdir(parents=True, exist_ok=True)
+D.mkdir(parents=True, exist_ok=True)
+
+S = B / "data" / "raw" / "travellers_full_v6.csv"
+
 def read(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def write(p,rows,fields):

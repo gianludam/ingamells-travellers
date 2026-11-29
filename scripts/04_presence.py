@@ -1,6 +1,7 @@
 import runpy,re
 from pathlib import Path
-q=runpy.run_path(str(Path(__file__).with_name('02_quality_check.py')));read,write,O=[q[k] for k in ('read','write','O')]
+q=runpy.run_path(str(Path(__file__).with_name('02_quality_check.py')))
+read,write,O,D=[q[k] for k in ('read','write','O','D')]
 M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(); MR=r'\b('+'|'.join(M)+r')\b'
 Y=r'\b(1[678]\d{2})\b'
 def period(s):
@@ -16,7 +17,7 @@ alias.update({'Leghorn':'Livorno','Venezia':'Venice','Roma':'Rome','Firenze':'Fl
 areas={'Italy','Northern Italy','Sicily','Tuscany','Lombardy','Piedmont','Sardinia'}
 pat=re.compile(r'^('+ '|'.join(map(re.escape,sorted(alias,key=len,reverse=True)))+r')\b',re.I); lookup={k.lower():v for k,v in alias.items()}
 rows=[];review=[]
-for r in read(O/'travellers_clean.csv'):
+for r in read(D/'travellers_clean.csv'):
  ds=r['italy_dates_clean'].split('|'); ts=r['itinerary_clean'].split('|'); base={k:r[k] for k in ('entry_id','surname','name','volume_page')}
  def issue(reason,fragment):review.append(dict(**base,reason=reason,fragment=fragment))
  if len(ds)!=len(ts):issue('segment mismatch',r['itinerary']);continue
@@ -63,4 +64,4 @@ for r in read(O/'travellers_clean.csv'):
    if prev and nxt and prev['end_month']<=nxt['start_month']:
     v.update(start_month=prev['end_month'],end_month=nxt['start_month'],evidence='possible_window',year='')
   rows.extend(local)
-write(O/'presence.csv',rows,list(rows[0]));write(O/'presence_review.csv',review,['entry_id','surname','name','volume_page','reason','fragment']);print('Presence records',len(rows),'Review fragments',len(review))
+write(D/'presence.csv',rows,list(rows[0]));write(O/'presence_review.csv',review,['entry_id','surname','name','volume_page','reason','fragment']);print('Presence records',len(rows),'Review fragments',len(review))

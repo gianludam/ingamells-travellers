@@ -3,11 +3,11 @@ import re
 from pathlib import Path
 import pymupdf
 
-BASE_DIR = Path(__file__).resolve().parent
-PDF_PATH = next(BASE_DIR.glob('A Dictionary of British and Irish Travellers*.pdf'))
+BASE_DIR = Path(__file__).resolve().parent.parent
+PDF_PATH = BASE_DIR / "data" / "raw" / "ingamells.pdf"
 FIRST_PAGE = 61
 LAST_PAGE = 1098
-OUTPUT = BASE_DIR / 'outputs' / 'travellers_full_v6.csv'
+OUTPUT = BASE_DIR / "data" / "raw" / "travellers_full_v6.csv"
 
 YEAR = re.compile(r'^\s*(\??\s*(?:c\.\s*)?[-–—]?\s*1[78]\d{2}(?:\s*[-–—]\s*\d{1,4})?\??)\s*')
 SURNAME = re.compile(r"^([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’ -]{2,}?)(?=,|\s*\(|\s*$)")
