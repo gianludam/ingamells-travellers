@@ -1,11 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Travellers in Italy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travellers in Italy</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #f7f4ed;
+        color: #302d27;
+        font-family: Georgia, serif;
+        line-height: 1.7;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 65px 25px;
+    }
+
+    .eyebrow {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #88785e;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: clamp(40px, 7vw, 64px);
+        font-weight: normal;
+        line-height: 1.1;
+        margin: 20px 0;
+    }
+
+    h2 {
+        font-weight: normal;
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 21px;
+        font-style: italic;
+        color: #766a58;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #d3c9b6;
+        margin: 35px 0;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+    }
+
+    .card {
+        background: #fffdf7;
+        border: 1px solid #d3c9b6;
+        padding: 28px;
+    }
+
+    .card h3 {
+        font-size: 23px;
+        font-weight: normal;
+        margin-top: 0;
+    }
+
+    a {
+        color: #315e68;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .muted {
+        color: #918575;
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 13px;
+        color: #766a58;
+    }
+</style>
 </head>
+
 <body>
+<main>
+
+    <div class="eyebrow">
+        History &amp; Digital Exploration
+    </div>
+
     <h1>Travellers in Italy</h1>
-    <p>Exploring John Ingamells' Dictionary, 1701–1800.</p>
+
+    <div class="subtitle">
+        British and Irish travellers in the eighteenth century
+    </div>
+
+    <hr>
+
+    <p>
+        An exploratory project based on John Ingamells'
+        <em>A Dictionary of British and Irish Travellers
+        in Italy, 1701–1800</em>.
+    </p>
+
+    <p>
+        Exploring journeys, places and potential encounters
+        through computational methods and interactive
+        visualisations, with an initial focus on Venice
+        between 1782 and 1785.
+    </p>
+
+    <h2>Explore</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="eyebrow">01 · Chronology</div>
+            <h3>Interactive Heatmap</h3>
+            <p>
+                Explore the presence of British and Irish
+                travellers across Italian cities between
+                1782 and 1785.
+            </p>
+            <a href="heatmap_1782_1785.html">
+                Explore the heatmap &rarr;
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="eyebrow">02 · Connections</div>
+            <h3>Traveller Networks</h3>
+            <p>
+                Shared itineraries, geographical proximity
+                and potential encounters between travellers.
+            </p>
+            <span class="muted">Under development</span>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>About the project</h2>
+
+    <p>
+        This is a personal exploration of eighteenth-century
+        history and digital methods. The visualisations
+        are intended as exploratory tools rather than
+        definitive reconstructions of historical movements.
+    </p>
+
+    <p>
+        The underlying data distinguish documented,
+        inferred and uncertain information.
+        References to the original volume are retained
+        wherever available.
+    </p>
+
+    <hr>
+
+    <footer>
+        <strong>Source:</strong> John Ingamells,
+        <em>A Dictionary of British and Irish Travellers
+        in Italy, 1701–1800</em>,
+        Yale University Press, 1997.
+        <p>Gianluca Damiani · 2026 · Work in progress</p>
+    </footer>
+
+</main>
 </body>
 </html>
+
